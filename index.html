@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>atom | Virtual Laboratory</title>
+  <!-- Preconnect to Google Fonts for faster loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Load font families: Inter for UI, Manrope for headings, Poppins/Roboto as alternatives -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Poppins:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="VPT_style.css">
+</head>
+<body>
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <section id="login">
+    <div class="box">
+      <div style="text-align:center;margin-bottom:8px">
+        <b style="font-size:20px">⚛ Virtual Periodic Table</b><br>
+        <small style="color:var(--mu)">Ramanand Arya D.A.V. College</small>
+      </div>
+      <div class="tabs">
+        <button id="tL" class="on" onclick="mode('L')">Login</button>
+        <button id="tN" onclick="mode('N')">New Profile</button>
+      </div>
+      <div class="tile">
+        <small id="stn">1</small>
+        <b id="sts">Mo</b>
+        <small id="stl">Mobile</small>
+      </div>
+      <div class="bar"><i id="pb"></i></div>
+      <h3 id="q" style="margin:4px 0;text-align:center"></h3>
+      <div id="sub"></div>
+      <div id="fld"></div>
+      <div class="err" id="err"></div>
+      <div style="display:flex;gap:8px">
+        <button class="ghost" id="back" onclick="step(-1)">← Back</button>
+        <button class="btn" style="flex:1" onclick="step(1)" id="nx">Continue →</button>
+      </div>
+      <p style="text-align:center"><a href="#" onclick="guest();return false" style="color:var(--mu);font-size:13px">Continue as guest</a></p>
+    </div>
+  </section>
+
+  <!-- ========== MAIN APPLICATION SHELL ========== -->
+  <div id="app-shell" class="hide">
+
+    <nav class="top-bar">
+      <!-- Logo/Brand - clicking goes to Profile tab (index 3) -->
+      <div class="logo-container" onclick="switchMainTab(3)" style="cursor:pointer">
+        <div id="header-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-right:12px;">U</div>
+        <div class="logo-atom">⚛ atom</div>
+        <div class="logo-divider"></div>
+        <div class="logo-text">VIRTUAL<br>LABORATORY</div>
+      </div>
+
+      <!-- Center navigation links (desktop) -->
+      <div class="nav-center">
+        <div class="nav-link active" onclick="switchMainTab(0)">Periodic Table</div>
+        <div class="nav-link" onclick="switchMainTab(1)">Reaction Sim</div>
+        <div class="nav-link" onclick="openQuizFromNav()">Quiz & Practice</div>
+        <div class="nav-link" onclick="openStudyModal()">Study Guide ↗</div>
+        <div class="nav-link" onclick="switchMainTab(3)">Profile</div>
+        <div class="nav-link" onclick="switchMainTab(4)">Settings</div>
+        <div class="nav-link" onclick="openNotes()">Notes</div>
+        <div class="nav-link" onclick="openHelp()">Help</div>
+      </div>
+
+      <!-- Status indicator -->
+      <div class="status-indicator">
+        <div class="dot"></div> Science begins with curiosity
+      </div>
+    </nav>
+
+    <!-- Hero Section - Welcome message -->
+    <section class="hero" id="hero-section">
+      <span class="hero-tagline">— EXPLORE. FIND OUT. UNDERSTAND.</span>
+      <h1>A universe in each <span style="color:#6b8e23">element.</span></h1>
+      <p class="hero-desc">Explore the periodic table and discover the pieces that build everything around us.</p>
+    </section>
+
+    <section class="table-section" id="table-section">
+      <div class="section-title">Periodic table of elements</div>
+      <div class="section-subtitle">Select an item to start exploring.</div>
+
+      <!-- Search and filter controls -->
+      <div class="table-controls">
+        <div class="search-box">
+          <input id="search-input" placeholder="Search by name, symbol or number…" oninput="filterTable()">
+        </div>
+        <select id="filter-state" class="filter-select" onchange="filterTable()">
+          <option value="">All States</option>
+          <option>Solid</option>
+          <option>Liquid</option>
+          <option>Gas</option>
+        </select>
+        <button class="reset-btn" onclick="resetFilters()" title="Reset filters">↺ Reset</button>
+      </div>
+
+      <!-- Category legend chips -->
+      <div class="legend" id="legend-container"></div>
+
+      <!-- Periodic table grid container -->
+      <div class="table-wrapper"><div id="periodic-table"></div></div>
+    </section>
+
+    <div class="app-panel hide" id="panel-reactions">
+      <div class="panel-header-main">
+        <div class="panel-title-main">Reaction Simulator</div>
+      </div>
+      <!-- Reaction selector buttons injected here -->
+      <div class="rx" id="rxb" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+
+      <!-- Reaction stage -->
+      <div class="reaction-stage" id="reaction-stage"><div class="flash" id="rxn-flash"></div></div>
+
+      <!-- Reaction info (type, observation) -->
+      <div id="rxi" style="margin-bottom:14px"></div>
+
+      <!-- Replay button -->
+      <button class="btn-primary" id="replay-btn" style="width:fit-content;padding:10px 20px;display:block;margin:0 auto;">▶ Replay</button>
+    </div>
+
+    <div class="app-panel hide" id="panel-quiz">
+      <div class="panel-header-main">
+        <div class="panel-title-main">Quiz & Flashcards</div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-bottom:18px">
+        <button class="ghost" id="quiz-mode-btn" onclick="setQuizMode(0)">Quiz</button>
+        <button class="ghost" id="flash-mode-btn" onclick="setQuizMode(1)">Flashcards</button>
+      </div>
+      <div id="quiz-score"></div>
+      <div id="quiz-question"></div>
+      <div id="quiz-options"></div>
+      <div id="flashcard-area" style="display:none"></div>
+      <h3 style="text-align:center;margin:24px 0 10px">🏆 Leaderboard (this device)</h3>
+      <div id="leaderboard" style="text-align:center;color:var(--muted);font-size:13px"></div>
+    </div>
+
+    <div class="app-panel hide" id="panel-profile">
+      <div class="panel-header-main">
+        <div class="panel-title-main">My Profile</div>
+      </div>
+
+      <!-- Profile avatar with remove button -->
+      <div style="text-align:center;margin-bottom:16px;">
+        <div class="profile-avatar-wrapper" style="margin:0 auto 6px auto;">
+          <div class="profile-avatar" id="profile-avatar" style="cursor:pointer;" onclick="$('profile-avatar-input').click()" title="Click to change profile picture">U</div>
+          <button class="avatar-remove-btn" id="avatar-remove-btn" onclick="removeAvatar(event)" title="Remove profile picture">×</button>
+        </div>
+        <input type="file" id="profile-avatar-input" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+        <span style="font-size:12px;color:var(--accent);font-weight:600;cursor:pointer;display:block" onclick="$('profile-avatar-input').click()">Add Profile Pic</span>
+      </div>
+
+      <!-- Name and college -->
+      <div style="text-align:center;margin-bottom:8px">
+        <div id="profile-name" style="font-size:18px;font-weight:700"></div>
+        <div style="font-size:12px;color:var(--muted)">Ramanand Arya D.A.V. College</div>
+      </div>
+      <div class="profile-stats" id="profile-stats"></div>
+      <div class="profile-fields" id="profile-fields"></div>
+    </div>
+
+    <div class="app-panel hide" id="panel-help">
+      <div class="panel-header-main">
+        <div class="panel-title-main">Help & Contact</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px;flex-direction:column">
+        <a class="btn-primary" style="text-align:center;padding:10px;border-radius:10px;display:block" target="_blank" href="https://wa.me/919161517784?text=How%20can%20I%20help%20you%3F">💬 WhatsApp developer</a>
+        <a class="btn-primary" style="text-align:center;padding:10px;border-radius:10px;display:block;background:var(--border);color:var(--text)" href="mailto:inkexoraa.contact1@gmail.com?subject=Virtual%20Periodic%20Table%20Inquiry&body=Hello%2C%20I%20have%20an%20inquiry%20about%20the%20Virtual%20Periodic%20Table%20app.%0A%0AName%3A%20%0AEmail%3A%20%0AMessage%3A%20">📧 Email query</a>
+      </div>
+    </div>
+
+    <div class="app-panel hide" id="panel-settings">
+      <div class="panel-header-main">
+        <div class="panel-title-main">Settings</div>
+      </div>
+
+      <div class="settings-section">
+        <h4 style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:16px">Font Style</h4>
+        <div class="font-options" id="font-options"></div>
+      </div>
+
+      <div class="settings-section" style="margin-top:24px">
+        <h4 style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:16px">Email</h4>
+        <input type="email" id="settings-email" class="settings-input" placeholder="Enter your email" style="width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:14px;font-family:inherit">
+      </div>
+
+      <div class="settings-section" style="margin-top:24px">
+        <h4 style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:16px">Theme</h4>
+        <div class="theme-toggle" style="display:flex;align-items:center;justify-content:space-between;padding:16px;border:1.5px solid var(--border);border-radius:10px;background:var(--card)">
+          <div>
+            <div style="font-weight:600;color:var(--text)">Dark Mode</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">Switch between light and dark theme</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-section" style="margin-top:28px">
+        <button class="btn-primary" onclick="logout()" style="width:100%;">Logout</button>
+      </div>
+    </div>
+
+    <div class="app-panel hide" id="panel-notes">
+      <div class="panel-header-main">
+        <div class="panel-title-main">Notes</div>
+      </div>
+
+      <div class="notes-section" style="padding: 20px 20px 0 20px;">
+        <div class="notes-section" style="margin-bottom: 16px;">
+          <h4 style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px">Create Note</h4>
+          <textarea id="note-content" class="note-textarea" rows="5" placeholder="Write your note here..."></textarea>
+          <select id="note-folder-select" class="note-input"><option value="">Select Folder</option></select>
+          <button class="btn-primary" onclick="handleCreateNote()" style="width:fit-content;padding:8px 16px;margin-top:8px">Create Note</button>
+        </div>
+        <div class="notes-section" style="margin-bottom: 16px;">
+          <h4 style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px">Create Folder</h4>
+          <input type="text" id="note-folder-name" class="note-input" placeholder="Enter folder name" style="width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:14px;">
+          <button class="btn-primary" onclick="createFolder()" style="width:fit-content;padding:8px 16px;margin-left:4px;">Create Folder</button>
+        </div>
+        <div class="notes-section" style="margin-bottom: 16px;">
+          <h4 style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:12px">Saved Notes</h4>
+          <div id="notes-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="app-tabs" id="app-tabs">
+      <button class="tab-btn active" onclick="switchMainTab(0)"><span class="tab-icon">🧪</span><span>Table</span></button>
+      <button class="tab-btn" onclick="switchMainTab(1)"><span class="tab-icon">💥</span><span>Reactions</span></button>
+      <button class="tab-btn" onclick="switchMainTab(2)"><span class="tab-icon">🧠</span><span>Quiz</span></button>
+      <button class="tab-btn" onclick="switchMainTab(3)"><span class="tab-icon">👤</span><span>Profile</span></button>
+      <button class="tab-btn" onclick="switchMainTab(4)"><span class="tab-icon">⚙️</span><span>Settings</span></button>
+      <button class="tab-btn" onclick="switchMainTab(5)"><span class="tab-icon">📝</span><span>Notes</span></button>
+      <button class="tab-btn" onclick="switchMainTab(6)"><span class="tab-icon">❓</span><span>Help</span></button>
+    </nav>
+
+    <footer class="app-footer">
+      <div class="dev-credit">Developed by Shivam Tiwari</div>
+      <div class="college-footer">Ramanand Arya D.A.V. College (Autonomous), Bhandup East, Mumbai 400042</div>
+    </footer>
+  </div>
+
+  <!-- ========== MODALS ========== -->
+  <div id="study-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="close-modal" onclick="closeModal('study-modal')">✕</div>
+      <h2>Your guide to exploring matter</h2>
+      <p style="color:var(--muted);margin-bottom:20px">It all starts with learning to read an element.</p>
+      <div style="margin: 20px 0; font-size:14px; display:flex; flex-direction:column; gap:12px;">
+        <p><b>Atomic number (Z).</b> Number of protons in the nucleus.</p>
+        <p><b>Atomic mass.</b> Average mass of atoms in atomic mass units (u).</p>
+        <p><b>Groups and periods.</b> Columns gather similar elements; rows are periods.</p>
+        <p><b>Natural state.</b> At 25 °C and 1 atm.</p>
+      </div>
+      <button class="btn-explore" onclick="closeModal('study-modal'); switchMainTab(0);">Start exploring →</button>
+    </div>
+  </div>
+
+  <div id="practice-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="close-modal" onclick="closeModal('practice-modal')">✕</div>
+      <h2>The challenge of the periodic table</h2>
+      <p style="color:var(--muted);margin-bottom:20px">Ten questions to spark your curiosity.</p>
+      <p class="practice-step" id="pm-step">QUESTION 1 OF 10</p>
+      <p class="practice-question" id="pm-question">What element does the symbol C have?</p>
+      <div id="pm-options">
+        <button class="option-btn" data-i="0">Football</button>
+        <button class="option-btn" data-i="1">Carbon</button>
+        <button class="option-btn" data-i="2">Copper</button>
+        <button class="option-btn" data-i="3">Calcium</button>
+      </div>
+      <div id="pm-feedback" style="text-align:center;margin-top:16px;font-weight:700"></div>
+    </div>
+  </div>
+
+  <div id="note-view-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="close-modal" onclick="closeModal('note-view-modal')">✕</div>
+      <h2 id="nv-title"></h2>
+      <p style="color:var(--muted);margin-bottom:12px;font-size:12px" id="nv-folder"></p>
+      <div id="nv-content" style="font-size:15px;line-height:1.7;color:var(--text);white-space:pre-wrap;padding:16px;background:var(--bg);border-radius:12px;margin-bottom:16px"></div>
+    </div>
+  </div>
+
+  <div id="selected-panel">
+    <div class="panel-header">
+      <span class="panel-title">Selected Item</span>
+      <button class="close-panel" id="panel-close">✕</button>
+    </div>
+    <div class="panel-content" id="panel-content">
+      <div style="text-align:center;margin-bottom:18px">
+        <div class="element-symbol-display" id="panel-symbol">H</div>
+        <div class="element-name-display" id="panel-name">Hydrogen</div>
+        <div class="element-category" id="panel-category">Non-metal</div>
+      </div>
+      <div class="atom-animation-wrap" id="atom-animation">
+        <svg id="atom-svg" viewBox="-150 -150 300 300"></svg>
+      </div>
+      <div id="panel-props" style="margin-top:18px"></div>
+
+    </div>
+  </div>
+
+  <script src="VPT_script.js"></script>
+</body>
+</html>
