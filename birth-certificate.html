@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birth Certificate Verification | Suraj Nath Tiwari</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f4f6f8;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* ===== Top Tricolor Strip (Govt style) ===== */
+    .tricolor {
+        height: 6px;
+        background: linear-gradient(to right, #FF9933 33%, #ffffff 33% 66%, #138808 66%);
+    }
+
+    /* ===== Header ===== */
+    .gov-header {
+        background: #ffffff;
+        border-bottom: 3px solid #FF9933;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .gov-header .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .gov-header .emblem {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #0a3d62;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+    .gov-header .brand-text .line1 {
+        font-size: 13px;
+        font-weight: 700;
+        color: #0a3d62;
+        letter-spacing: 0.5px;
+    }
+    .gov-header .brand-text .line2 {
+        font-size: 11px;
+        color: #555;
+        margin-top: 2px;
+    }
+    .gov-header .url-badge {
+        font-size: 11px;
+        color: #666;
+        background: #f0f2f5;
+        border: 1px solid #dfe3e8;
+        border-radius: 6px;
+        padding: 6px 12px;
+    }
+
+    /* ===== Main Card ===== */
+    main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        padding: 24px 16px 40px;
+    }
+    .card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 640px;
+        border: 1px solid #d8dde3;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+        text-align: center;
+        padding: 20px 16px 14px;
+        border-bottom: 2px solid #0a3d62;
+    }
+    .card-title h1 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0a3d62;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .card-title p {
+        font-size: 12px;
+        color: #667;
+        margin-top: 6px;
+    }
+
+    /* Verified badge */
+    .verified {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #e8f6ee;
+        color: #1c7c4a;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-bottom: 1px solid #d3ecdf;
+    }
+    .verified .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #2ea360;
+        display: inline-block;
+    }
+
+    /* ===== Details Table ===== */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+    table tr {
+        border-bottom: 1px solid #e5e8ec;
+    }
+    table tr:last-child {
+        border-bottom: none;
+    }
+    td.label {
+        width: 38%;
+        padding: 12px 14px;
+        font-weight: 600;
+        color: #444;
+        font-size: 13px;
+        vertical-align: top;
+        background: #fafbfc;
+    }
+    td.value {
+        padding: 12px 14px;
+        color: #1a1a1a;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+    td.value .sub {
+        display: block;
+        color: #555;
+        font-size: 12px;
+        font-weight: 400;
+        margin-top: 2px;
+    }
+
+    /* ===== Card Footer ===== */
+    .card-footer {
+        background: #0a3d62;
+        color: #cfe0ee;
+        text-align: center;
+        font-size: 11px;
+        padding: 12px 16px;
+        line-height: 1.6;
+    }
+
+    /* ===== Website Footer ===== */
+    footer.site-footer {
+        background: #0a2540;
+        color: rgba(255,255,255,0.75);
+        text-align: center;
+        font-size: 11px;
+        padding: 20px 16px;
+        line-height: 1.8;
+    }
+    footer.site-footer .links {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+    footer.site-footer .links span {
+        margin: 0 6px;
+    }
+
+    @media (max-width: 480px) {
+        td.label { width: 42%; font-size: 12px; }
+        td.value { font-size: 13px; }
+        .card-title h1 { font-size: 15px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="tricolor"></div>
+
+    <!-- Header -->
+    <header class="gov-header">
+        <div class="brand">
+            <div class="emblem">UP</div>
+            <div class="brand-text">
+                <div class="line1">Government of Uttar Pradesh</div>
+                <div class="line2">Department of Medical &amp; Health &mdash; Registration of Births &amp; Deaths</div>
+            </div>
+        </div>
+        <div class="url-badge">digital-cert-verify.gov.in</div>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <div class="card">
+
+            <div class="card-title">
+                <h1>Birth Certificate</h1>
+                <p>Issued under Section 12 of the Registration of Births and Deaths Act, 1969</p>
+            </div>
+
+            <div class="verified">
+                <span class="dot"></span> Verified Digital Record
+            </div>
+
+            <table>
+                <tr>
+                    <td class="label">Registration Number</td>
+                    <td class="value">B2026094298600000081</td>
+                </tr>
+                <tr>
+                    <td class="label">Name</td>
+                    <td class="value">SURAJ NATH TIWARI</td>
+                </tr>
+                <tr>
+                    <td class="label">Gender</td>
+                    <td class="value">MALE</td>
+                </tr>
+                <tr>
+                    <td class="label">Date of Birth</td>
+                    <td class="value">22-02-2005<span class="sub">22 February 2005</span></td>
+                </tr>
+                <tr>
+                    <td class="label">Name of Mother</td>
+                    <td class="value">MUNNIDEVI</td>
+                </tr>
+                <tr>
+                    <td class="label">Name of Father</td>
+                    <td class="value">MANINATH TIWARI</td>
+                </tr>
+                <tr>
+                    <td class="label">Place of Birth</td>
+                    <td class="value">NADOULI, PO: NADAULI, SALEMPUR, DEORIA, UTTAR PRADESH, 274502</td>
+                </tr>
+                <tr>
+                    <td class="label">Registration Date</td>
+                    <td class="value">19-12-2026</td>
+                </tr>
+                <tr>
+                    <td class="label">Date of Issue</td>
+                    <td class="value">20-12-2026</td>
+                </tr>
+                <tr>
+                    <td class="label">Registration Unit Name</td>
+                    <td class="value">GRAMA PANCHAYAT NADOULI</td>
+                </tr>
+                <tr>
+                    <td class="label">Registration Unit Code</td>
+                    <td class="value">59235</td>
+                </tr>
+            </table>
+
+            <div class="card-footer">
+                GRAMA PANCHAYAT NADOULI &mdash; Registrar (Birth &amp; Death)<br>
+                This digital record may be verified using the QR code provided with the certificate
+            </div>
+        </div>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="links">
+            <span>Website Policy</span> |
+            <span>Privacy Policy</span> |
+            <span>Terms &amp; Conditions</span> |
+            <span>Accessibility</span>
+        </div>
+        Website Developed &amp; Maintained by Office of the Registrar General &amp; Census Commissioner of India<br>
+        Ministry of Home Affairs<br>
+        &copy; 2026 &mdash; The Registrar General &amp; Census Commissioner of India
+    </footer>
+
+</body>
+</html>
